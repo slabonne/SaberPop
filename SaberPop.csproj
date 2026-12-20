@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SaberPop</AssemblyName>
+    <RootNamespace>SaberPop</RootNamespace>
+    <Version>0.8.0</Version>
+    <Nullable>disable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- Dossier de l'instance Beat Saber : à définir dans SaberPop.csproj.user (ignoré par git) ou via /p:BeatSaberDir=... -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Assemblies de référence .NET 4.7.2 : compile même sans le pack de ciblage installé -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="manifest.json" />
+    <EmbeddedResource Include="UI\settings.bsml" />
+    <EmbeddedResource Include="UI\menu-view.bsml" />
+    <EmbeddedResource Include="UI\icon.png" />
+    <!-- Anciens essais d'épée (I, J, K) refusés : exclus s'ils traînent encore dans Sounds\. Les épées validées sont S01 à S10. -->
+    <EmbeddedResource Include="Sounds\open_*.wav;Sounds\close_*.wav" Exclude="Sounds\*_I.wav;Sounds\*_J.wav;Sounds\*_K.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="IPA.Loader"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Main"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Main.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BeatmapCore"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatmapCore.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DataModels"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\DataModels.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GameplayCore"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\GameplayCore.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HMLib"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Zenject"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Zenject-usage"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject-usage.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.XRModule"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.XRModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BSML"><HintPath>$(BeatSaberDir)\Plugins\BSML.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HMRendering"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMRendering.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HMUI"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMUI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BeatSaber.ViewSystem"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatSaber.ViewSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SaberTrail"><HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\SaberTrail.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SiraUtil" Condition="Exists('$(BeatSaberDir)\Plugins\SiraUtil.dll')"><HintPath>$(BeatSaberDir)\Plugins\SiraUtil.dll</HintPath><Private>false</Private></Reference>
+    <!-- Si le jeu n'a pas encore été lancé, SiraUtil est encore dans IPA\Pending -->
+    <Reference Include="SiraUtil" Condition="!Exists('$(BeatSaberDir)\Plugins\SiraUtil.dll')"><HintPath>$(BeatSaberDir)\IPA\Pending\Plugins\SiraUtil.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="CheckBeatSaberDir" BeforeTargets="ResolveAssemblyReferences" Condition="'$(BeatSaberDir)' == ''">
+    <Error Text="BeatSaberDir n'est pas défini : crée SaberPop.csproj.user (voir README) ou passe /p:BeatSaberDir=..." />
+  </Target>
+
+  <!-- Après compilation : copie automatique de la DLL dans Plugins -->
+  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="Exists('$(BeatSaberDir)\Plugins')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BeatSaberDir)\Plugins" />
+    <Message Importance="high" Text="SaberPop copié dans $(BeatSaberDir)\Plugins" />
+  </Target>
+</Project>

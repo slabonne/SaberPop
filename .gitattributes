@@ -1,0 +1,11 @@
+* text=auto
+*.cs    text diff=csharp
+*.csproj text
+*.slnx  text
+*.bsml  text
+*.json  text
+*.md    text
+*.wav   binary
+*.png   binary
+*.jpg   binary
+*.dll   binary

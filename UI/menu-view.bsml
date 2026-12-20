@@ -1,0 +1,38 @@
+<scrollable-settings-container>
+  <!-- En-tête compact : icône à gauche, aide à droite, hauteur fixe pour éviter les grands vides. -->
+  <horizontal pref-height='14' spacing='3' child-expand-width='false' child-expand-height='false'
+              child-control-width='true' child-control-height='true' horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
+    <image src='SaberPop.UI.icon.png' preserve-aspect='true' pref-width='13' pref-height='13' />
+    <vertical pref-width='85' pref-height='13' spacing='0' child-expand-height='false' child-control-height='true'
+              vertical-fit='PreferredSize'>
+      <text text='Y (left controller): draw or holster the left saber' font-size='3.2' color='#BBDDFF' pref-height='4' />
+      <text text='B (right controller): draw or holster the right saber' font-size='3.2' color='#BBDDFF' pref-height='4' />
+      <text text='A holstered saber cuts nothing. The menu button still pauses.' font-size='3.2' color='#BBDDFF' pref-height='4' />
+    </vertical>
+  </horizontal>
+  <bool-setting text='Enabled' value='enabled' bind-value='true' apply-on-change='true'
+                hover-hint='Sabers can be drawn and holstered with Y and B. Takes effect on the next map.' />
+  <list-setting interactable='~ModEnabled' text='Sabers at song start' value='start-sabers' choices='start-choices' bind-value='true' apply-on-change='true'
+                hover-hint='Hidden: sabers holstered when the map starts. Drawn: sabers already out. Takes effect on the next map.' />
+  <bool-setting interactable='~ModEnabled' text='Always show hilt' value='keep-handle' bind-value='true' apply-on-change='true'
+                hover-hint='Only the blade extends and retracts. On a one-piece custom saber, the whole saber is animated.' />
+  <list-setting interactable='~ModEnabled' text='Blade speed' value='curve' choices='curve-choices' bind-value='true' apply-on-change='true'
+                hover-hint='Fast then slow, linear, or slow then fast. Applies when drawing and when holstering.' />
+  <slider-setting interactable='~ModEnabled' text='Animation duration' value='duration' bind-value='true' apply-on-change='true'
+                  min='0.1' max='1.5' increment='0.1' formatter='format-seconds'
+                  hover-hint='How long the blade takes to extend or retract.' />
+  <list-setting interactable='~ModEnabled' text='Sound category' value='sound-category' choices='category-choices' bind-value='true' apply-on-change='true'
+                hover-hint='Lightsaber, Light Blade (rapier, dagger), Saber, Sword or Heavy Sword. Pick the category, then the style below.' />
+  <list-setting interactable='~ModEnabled' id='style-list' text='Sound style' value='sound-style' choices='sound-choices' bind-value='true' apply-on-change='true'
+                hover-hint='Sets the draw and holster sounds together, among the styles of the chosen category. The sound plays on each change so you can hear it.' />
+  <slider-setting interactable='~ModEnabled' text='Saber volume' value='volume' bind-value='true' apply-on-change='true'
+                  min='0' max='100' increment='5' integer-only='true' formatter='format-percent'
+                  hover-hint='Volume of the draw and holster sounds. 0 = mute.' />
+  <bool-setting interactable='~ModEnabled' text='Vibration' value='vibration' bind-value='true' apply-on-change='true'
+                hover-hint='The controller vibrates when its saber is drawn or holstered.' />
+  <bool-setting text='Auto draw' value='auto-draw' bind-value='true' apply-on-change='true' interactable='~AutoDrawAvailable'
+                hover-hint='Each saber draws itself just before the first block of its color (red left, blue right). Disabled when sabers start Drawn. Takes effect on the next map.' />
+  <slider-setting text='Auto draw timing' value='auto-draw-lead' bind-value='true' apply-on-change='true' interactable='~AutoDrawAvailable'
+                  min='0' max='2' increment='0.1' formatter='format-seconds'
+                  hover-hint='The blade is fully out this many seconds before the first block of its color arrives. Takes effect on the next map.' />
+</scrollable-settings-container>

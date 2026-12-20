@@ -1,0 +1,45 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+publish/
+*.pdb
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Logs (game logs copied for debugging)
+*.log
+
+# Release archives
+*.zip
+
+# Source videos (too big for git; only docs/demo.gif is kept)
+*.mp4
+*.mkv
+*.mov
+
+# Rejected sound tests (excluded from the build)
+Sounds/*_I.wav
+Sounds/*_J.wav
+Sounds/*_K.wav
+
+# Windows
+Thumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
+  "id": "SaberPop",
+  "name": "SaberPop",
+  "author": "Seb",
+  "version": "0.8.0",
+  "description": "Draw and holster your sabers mid-song: Y for the left saber, B for the right. Animated blade, lightsaber sounds, vibration and auto draw.",
+  "gameVersion": "1.40.8",
+  "icon": "SaberPop.UI.icon.png",
+  "dependsOn": {
+    "BSIPA": "^4.3.0",
+    "SiraUtil": "^3.2.0",
+    "BeatSaberMarkupLanguage": "^1.12.0"
+  }
+}
