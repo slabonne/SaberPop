@@ -24,7 +24,7 @@ namespace SaberPop
             zenjector.Install<MenuInstaller>(Location.Menu);
             zenjector.Install<GameInstaller>(Location.Player);
 
-            Log.Info("SaberPop loaded (v0.8.0).");
+            Log.Info("SaberPop loaded (v1.0.0).");
         }
 
         [OnEnable]
